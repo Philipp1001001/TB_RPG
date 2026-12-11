@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="TB_RPG.vcxproj" Id="44ad5234-7b67-42d7-b3c4-d2e5460f422a" />
+</Solution>
