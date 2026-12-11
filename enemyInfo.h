@@ -1,0 +1,15 @@
+
+typedef struct EnemyInfo
+{
+	char name[32];
+	int health;
+	int strength;
+	int defense;
+	int mind;
+	int will;
+	int speed;
+	int money;
+	int level;
+	int expDrop;
+
+}Enemy;
