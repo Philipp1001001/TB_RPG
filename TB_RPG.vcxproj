@@ -145,6 +145,12 @@
     <ClInclude Include="enemyInfo.h" />
     <ClInclude Include="playerInfo.h" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="armorMag.csv" />
+    <None Include="armorPhy.csv" />
+    <None Include="weaponsMag.csv" />
+    <None Include="weaponsPhy.csv" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

@@ -27,4 +27,10 @@
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="weaponsPhy.csv" />
+    <None Include="weaponsMag.csv" />
+    <None Include="armorPhy.csv" />
+    <None Include="armorMag.csv" />
+  </ItemGroup>
 </Project>
