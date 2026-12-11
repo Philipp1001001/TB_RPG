@@ -9,7 +9,9 @@ typedef struct EnemyInfo
 	int will;
 	int speed;
 	int money;
-	int level;
 	int expDrop;
+	int level;
+	int isDead;
+	int location;
 
 }Enemy;

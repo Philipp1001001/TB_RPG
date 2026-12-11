@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="enemyList.c" />
     <ClCompile Include="main.c" />
   </ItemGroup>
   <ItemGroup>
