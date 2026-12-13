@@ -1,4 +1,33 @@
 
+typedef struct weaponPhyInfo
+{
+	int id;
+	char name[32];
+	int strength;
+} WeaponPhy;
+
+typedef struct weaponMagInfo
+{
+	int id;
+	char name[32];
+	int mind;
+} WeaponMag;
+
+typedef struct armorPhyInfo
+{
+	int id;
+	char name[32];
+	int defense;
+} ArmorPhy;
+
+typedef struct armorMagInfo
+{
+	int id;
+	char name[32];
+	int will;
+} ArmorMag;
+
+
 typedef struct PlayerInfo
 {
 	char name[32];
@@ -9,13 +38,15 @@ typedef struct PlayerInfo
 	int mind;
 	int will;
 	int speed;
-	int weaponPhy;
-	int weaponMag;
-	int armorPhy;
-	int armorMag;
+	WeaponPhy weaponPhy;
+	WeaponMag weaponMag;
+	ArmorPhy armorPhy;
+	ArmorMag armorMag;
 	int money;
 	int level;
 	int expCur;
 	int expNes;
 
 }Player;
+
+extern Player mainChar;

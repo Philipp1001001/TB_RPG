@@ -141,6 +141,7 @@
   <ItemGroup>
     <ClCompile Include="enemyList.c" />
     <ClCompile Include="main.c" />
+    <ClCompile Include="player.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="enemyInfo.h" />

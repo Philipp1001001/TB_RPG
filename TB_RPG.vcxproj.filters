@@ -21,6 +21,9 @@
     <ClCompile Include="enemyList.c">
       <Filter>Quelldateien</Filter>
     </ClCompile>
+    <ClCompile Include="player.c">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="playerInfo.h">
