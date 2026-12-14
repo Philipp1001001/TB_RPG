@@ -3,6 +3,7 @@
 
 #include "playerInfo.h"
 #include "enemyInfo.h"
+#include "locationInfo.h"
 #include "timeGoesOn.h"
 
 int main(int argc, char* argv[]) {

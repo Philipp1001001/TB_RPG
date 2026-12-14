@@ -1,6 +1,7 @@
 
 typedef struct EnemyInfo
 {
+	int id;
 	char name[32];
 	int health;
 	int strength;

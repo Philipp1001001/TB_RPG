@@ -140,12 +140,14 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="enemyList.c" />
+    <ClCompile Include="location.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="player.c" />
     <ClCompile Include="timeGoesOn.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="enemyInfo.h" />
+    <ClInclude Include="locationInfo.h" />
     <ClInclude Include="playerInfo.h" />
     <ClInclude Include="timeGoesOn.h" />
   </ItemGroup>
