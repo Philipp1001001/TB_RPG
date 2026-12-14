@@ -142,10 +142,12 @@
     <ClCompile Include="enemyList.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="player.c" />
+    <ClCompile Include="timeGoesOn.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="enemyInfo.h" />
     <ClInclude Include="playerInfo.h" />
+    <ClInclude Include="timeGoesOn.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="armorMag.csv" />

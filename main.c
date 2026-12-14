@@ -3,6 +3,7 @@
 
 #include "playerInfo.h"
 #include "enemyInfo.h"
+#include "timeGoesOn.h"
 
 int main(int argc, char* argv[]) {
 
@@ -31,9 +32,7 @@ int main(int argc, char* argv[]) {
 	printf("Waffe: %s\n", mainChar.weaponPhy.name);
 	printf("Schaden: %d\n", dam);*/
 
-
-
-
+	
 
 
 	return 0;

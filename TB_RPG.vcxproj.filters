@@ -24,12 +24,18 @@
     <ClCompile Include="player.c">
       <Filter>Quelldateien</Filter>
     </ClCompile>
+    <ClCompile Include="timeGoesOn.c">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="playerInfo.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="enemyInfo.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="timeGoesOn.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>
