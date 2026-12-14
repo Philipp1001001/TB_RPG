@@ -9,10 +9,27 @@ int main(int argc, char* argv[]) {
 	printf("Gib einen Namen ein: ");
 	scanf_s("%s", mainChar.name, 32);
 
-	
+	/*FILE* pFile = fopen("weaponsPhy.csv", "r");
+	if (pFile == NULL) {
+		printf("Fehler beim Laden der Waffen\n");
+		return 1;
+	}
+	else {
+		int i = 3;
+		for (int j = 0; j < i; j++) {
+			fscanf_s(pFile, "%d,%[^,],%d\n",
+				&mainChar.weaponPhy.id,
+				mainChar.weaponPhy.name, 32,
+				&mainChar.weaponPhy.strength);
+		}
+		
+	}
 
+	int dam = mainChar.weaponPhy.strength;
 
-
+	printf("Name: %s\n", mainChar.name);
+	printf("Waffe: %s\n", mainChar.weaponPhy.name);
+	printf("Schaden: %d\n", dam);*/
 
 
 
