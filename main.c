@@ -5,11 +5,12 @@
 #include "enemyInfo.h"
 #include "locationInfo.h"
 #include "timeGoesOn.h"
+#include "travel.h"
 
 int main(int argc, char* argv[]) {
 
-	printf("Gib einen Namen ein: ");
-	scanf_s("%s", mainChar.name, 32);
+	/*printf("Gib einen Namen ein: ");
+	scanf_s("%s", mainChar.name, 32);*/
 
 	/*FILE* pFile = fopen("weaponsPhy.csv", "r");
 	if (pFile == NULL) {
@@ -32,7 +33,12 @@ int main(int argc, char* argv[]) {
 	printf("Name: %s\n", mainChar.name);
 	printf("Waffe: %s\n", mainChar.weaponPhy.name);
 	printf("Schaden: %d\n", dam);*/
+	char locDest;
 
+	printf("Name: %s\n", locations[mainChar.locCur].name);
+	scanf_s("%c", &locDest, 1);
+	mainChar.locCur = travel(mainChar.locCur, locDest);
+	printf("Name: %s\n", locations[mainChar.locCur].name);
 	
 
 

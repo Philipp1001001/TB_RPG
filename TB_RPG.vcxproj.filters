@@ -30,6 +30,9 @@
     <ClCompile Include="location.c">
       <Filter>Quelldateien</Filter>
     </ClCompile>
+    <ClCompile Include="travel.c">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="playerInfo.h">
@@ -42,6 +45,9 @@
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="locationInfo.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="travel.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>

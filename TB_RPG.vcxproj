@@ -144,12 +144,14 @@
     <ClCompile Include="main.c" />
     <ClCompile Include="player.c" />
     <ClCompile Include="timeGoesOn.c" />
+    <ClCompile Include="travel.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="enemyInfo.h" />
     <ClInclude Include="locationInfo.h" />
     <ClInclude Include="playerInfo.h" />
     <ClInclude Include="timeGoesOn.h" />
+    <ClInclude Include="travel.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="armorMag.csv" />

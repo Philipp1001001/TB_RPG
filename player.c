@@ -16,5 +16,6 @@ Player mainChar = {
 	.money = 0,
 	.level = 1,
 	.expCur = 0,
-	.expNes = 10
+	.expNes = 10,
+	.locCur = 8
 };
