@@ -33,7 +33,6 @@ int main(int argc, char* argv[]) {
 	printf("Name: %s\n", mainChar.name);
 	printf("Waffe: %s\n", mainChar.weaponPhy.name);
 	printf("Schaden: %d\n", dam);*/
-	char locDest;
 
 	printf("Name: %s\n", locations[mainChar.locCur].name);
 	scanf_s("%c", &locDest, 1);
