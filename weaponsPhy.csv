@@ -1,8 +1,9 @@
+id, name, attack
 1, Faust, 0
-2, Knüppel, 1
+2, Knueppel, 1
 3, Messer, 2
 4, Spitzhacke, 3
-5, Holzfälleraxt, 4
+5, Holzfaelleraxt, 4
 6, Eisen Schwert, 5
 7, Eisen Streitaxt, 6
 8, Stahl Schwert, 7

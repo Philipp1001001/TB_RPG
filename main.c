@@ -1,16 +1,64 @@
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 
 #include "playerInfo.h"
-#include "enemyInfo.h"
-#include "locationInfo.h"
-#include "timeGoesOn.h"
-#include "travel.h"
+#include "game.h"
+
+
+Player mainChar;
+Enemy enemy;
 
 int main(int argc, char* argv[]) {
 
-	/*printf("Gib einen Namen ein: ");
-	scanf_s("%s", mainChar.name, 32);*/
+	player_setDefault(&mainChar);
+	enemy_setDefault(&enemy);
+	int time = 360;
+	int location = 8;
+
+	printf("Gib einen Namen ein: ");
+	scanf("%s", mainChar.name);
+
+	/*int action = 0;
+	while (action != 4711) {
+		scanf("%d", &action);
+
+
+	}*/
+	
+	/*while (game running)
+		location = game_getplayerlocation(&mainChar)
+		*/
+
+	//showLocTime(location, time);
+	//showPlayerInfo(&mainChar);
+	//showPlayerStats(&mainChar);
+	//showPlayerEquiptment(&mainChar);
+
+	//fight(&mainChar,enemy);
+
+
+
+
+
+
+	/*printf("Health vor Kampf: %d\n",mainChar.healthCur);
+	fight();
+	printf("Health nach Kampf: %d\n", mainChar.healthCur);*/
+
+	/*srand(time(NULL));
+	for (int i = 0; i < 10; i++) {
+		int randomNum = rand() % 100;
+		printf("Random Number %d: %d\n", i + 1, randomNum);
+	}*/
+
+	/*int i = 10;
+	int j = 0;
+	while (j < 20) {
+		i = i + i/6;
+		printf("%d\n", i);
+		j = j + 1;
+	}*/
 
 	/*FILE* pFile = fopen("weaponsPhy.csv", "r");
 	if (pFile == NULL) {
@@ -25,7 +73,7 @@ int main(int argc, char* argv[]) {
 				mainChar.weaponPhy.name, 32,
 				&mainChar.weaponPhy.strength);
 		}
-		
+		fclose(pFile);
 	}
 
 	int dam = mainChar.weaponPhy.strength;
@@ -34,11 +82,11 @@ int main(int argc, char* argv[]) {
 	printf("Waffe: %s\n", mainChar.weaponPhy.name);
 	printf("Schaden: %d\n", dam);*/
 
+	/*char locDest;
 	printf("Name: %s\n", locations[mainChar.locCur].name);
 	scanf_s("%c", &locDest, 1);
 	mainChar.locCur = travel(mainChar.locCur, locDest);
-	printf("Name: %s\n", locations[mainChar.locCur].name);
-	
+	printf("Name: %s\n", locations[mainChar.locCur].name);*/
 
 
 	return 0;

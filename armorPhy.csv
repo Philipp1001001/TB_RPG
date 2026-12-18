@@ -1,5 +1,6 @@
+id, name, defense
 1, Stoffkleidung, 0
-2, Lederrüstung, 1
-3, Eisenrüstung, 2
-4, Stahlrüstung, 3
-5, Mythrilrüstung, 4
+2, Lederruestung, 1
+3, Eisenruestung, 2
+4, Stahlruestung, 3
+5, Mythrilruestung, 4

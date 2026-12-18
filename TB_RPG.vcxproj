@@ -139,23 +139,18 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="enemyList.c" />
-    <ClCompile Include="location.c" />
+    <ClCompile Include="game.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="player.c" />
-    <ClCompile Include="timeGoesOn.c" />
-    <ClCompile Include="travel.c" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="enemyInfo.h" />
-    <ClInclude Include="locationInfo.h" />
+    <ClInclude Include="game.h" />
     <ClInclude Include="playerInfo.h" />
-    <ClInclude Include="timeGoesOn.h" />
-    <ClInclude Include="travel.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="armorMag.csv" />
     <None Include="armorPhy.csv" />
+    <None Include="enemyList.csv" />
     <None Include="weaponsMag.csv" />
     <None Include="weaponsPhy.csv" />
   </ItemGroup>

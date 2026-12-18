@@ -1,3 +1,4 @@
+#pragma once
 
 typedef struct weaponPhyInfo
 {
@@ -46,8 +47,8 @@ typedef struct PlayerInfo
 	int level;
 	int expCur;
 	int expNes;
-	int locCur;
 
 }Player;
 
-extern Player mainChar;
+
+void player_setDefault(Player* player);
