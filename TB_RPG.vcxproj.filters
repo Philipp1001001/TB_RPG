@@ -24,12 +24,18 @@
     <ClCompile Include="game.c">
       <Filter>Quelldateien</Filter>
     </ClCompile>
+    <ClCompile Include="world.c">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="playerInfo.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="game.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="world.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>

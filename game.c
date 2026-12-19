@@ -65,8 +65,8 @@ void showLocTime(int location, int time) {
 
 void showPlayerInfo(Player* player) {
 	printf("----------------------------------------------------------------------------------------------------\n");
-	printf("Name: %s, Level: %02d, TP: %d/%d, Geld: %d\n",
-		player->name, player->level, player->healthCur, player->healthMax, player->money);
+	printf("Name: %s, Level: %02d (%d/%d), TP: %d/%d, Geld: %d\n",
+		player->name, player->level, player->expCur, player->expNes, player->healthCur, player->healthMax, player->money);
 }
 
 void showPlayerStats(Player* player) {
@@ -235,7 +235,18 @@ void fight(Player* player, Enemy enemy) {
 		printf("Du wurdest besiegt!\n");
 	}
 	else if (enemy.health <= 0) {
+		player->expCur = player->expCur + enemy.expDrop;
+		levelUp(player);
 		printf("Du gewinnst!\n");
 	}
 
 };
+
+int levelUp(Player* player) {
+	if (player->expCur >= player->expNes) {
+		player->expCur = player->expCur - player->expNes;
+		player->level = player->level + 1;
+		player->expNes = player->expNes + (player->expNes / 5);
+	}
+	return player->level;
+}

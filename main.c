@@ -4,15 +4,18 @@
 
 #include "playerInfo.h"
 #include "game.h"
+#include "world.h"
 
 
 Player mainChar;
 Enemy enemy;
+Map map;
 
 int main(int argc, char* argv[]) {
 
 	player_setDefault(&mainChar);
 	enemy_setDefault(&enemy);
+	createMap(&map, 0);
 	int time = 360;
 	int location = 8;
 
@@ -34,9 +37,10 @@ int main(int argc, char* argv[]) {
 	//showPlayerInfo(&mainChar);
 	//showPlayerStats(&mainChar);
 	//showPlayerEquiptment(&mainChar);
+	//fight(&mainChar, enemy);
+	
 
-	fight(&mainChar,enemy);
-
+	showMap(&map);
 
 
 
@@ -52,13 +56,6 @@ int main(int argc, char* argv[]) {
 		printf("Random Number %d: %d\n", i + 1, randomNum);
 	}*/
 
-	/*int i = 10;
-	int j = 0;
-	while (j < 20) {
-		i = i + i/6;
-		printf("%d\n", i);
-		j = j + 1;
-	}*/
 
 	/*FILE* pFile = fopen("weaponsPhy.csv", "r");
 	if (pFile == NULL) {
