@@ -16,8 +16,8 @@ int main(int argc, char* argv[]) {
 	int time = 360;
 	int location = 8;
 
-	printf("Gib einen Namen ein: ");
-	scanf("%s", mainChar.name);
+	/*printf("Gib einen Namen ein: ");
+	scanf("%s", mainChar.name);*/
 
 	/*int action = 0;
 	while (action != 4711) {
@@ -35,7 +35,7 @@ int main(int argc, char* argv[]) {
 	//showPlayerStats(&mainChar);
 	//showPlayerEquiptment(&mainChar);
 
-	//fight(&mainChar,enemy);
+	fight(&mainChar,enemy);
 
 
 

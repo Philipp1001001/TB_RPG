@@ -65,7 +65,7 @@ void showLocTime(int location, int time) {
 
 void showPlayerInfo(Player* player) {
 	printf("----------------------------------------------------------------------------------------------------\n");
-	printf("Name: %s, Level: %02d, TP: %02d/%02d, Geld: %d\n",
+	printf("Name: %s, Level: %02d, TP: %d/%d, Geld: %d\n",
 		player->name, player->level, player->healthCur, player->healthMax, player->money);
 }
 
@@ -87,6 +87,7 @@ void showCurHealth(Player* player, Enemy enemy) {
 
 void enemy_setDefault(Enemy* enemy) {
 	memcpy(enemy->name, enemyName, MAX_NAME_LENGTH);
+	enemy->health = 999;
 }
 
 void fight(Player* player, Enemy enemy) {
@@ -100,27 +101,25 @@ void fight(Player* player, Enemy enemy) {
 		printf("Fehler beim Laden der Gegner\n");
 	}
 	else {
-		int i = 1;
-		int j = 0;
-
-		while (j <= i) {
+		fscanf(pFile, "%*[^\n]\n");
+		int i = 0;
+		for (int j = 0; j <= i; j++)
+		{
 			fscanf(pFile, "%d,%[^,],%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n",
-						&enemy.id,
-						enemy.name,
-						&enemy.health,
-						&enemy.strength,
-						&enemy.defense,
-						&enemy.mind,
-						&enemy.will,
-						&enemy.speed,
-						&enemy.money,
-						&enemy.expDrop,
-						&enemy.level,
-						&enemy.atkType,
-						&enemy.isDead,
-						&enemy.location);
-
-			j = j + 1;
+				&enemy.id,
+				enemy.name,
+				&enemy.health,
+				&enemy.strength,
+				&enemy.defense,
+				&enemy.mind,
+				&enemy.will,
+				&enemy.speed,
+				&enemy.money,
+				&enemy.expDrop,
+				&enemy.level,
+				&enemy.atkType,
+				&enemy.isDead,
+				&enemy.location);
 		}
 		
 		fclose(pFile);
