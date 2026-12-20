@@ -34,4 +34,6 @@ void player_setDefault(Player* player) {
 	player->level = 1;
 	player->expCur = 0;
 	player->expNes = 10;
+	player->curLocation = 1;
+	player->clock = 360;
 }	

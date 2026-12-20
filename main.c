@@ -15,9 +15,7 @@ int main(int argc, char* argv[]) {
 
 	player_setDefault(&mainChar);
 	enemy_setDefault(&enemy);
-	createMap(&map, 0);
-	int time = 360;
-	int location = 1;
+	createMap(&map, &mainChar);
 	char action = ' ';
 
 	/*printf("Gib einen Namen ein: ");
@@ -40,16 +38,16 @@ int main(int argc, char* argv[]) {
 	//showPlayerEquiptment(&mainChar);
 	//fight(&mainChar, enemy);
 	
-	setPlayerLocDefault(&map, location);
-	createMap(&map, 1);
-	showMap(&map, &mainChar, location, time);
-	showMapActions(&map);
+	setPlayerLocDefault(&map, &mainChar);
+	createMap(&map, &mainChar);
+	showMap(&map, &mainChar);
+	showMapActions(&map, &mainChar);
 	
 	while (1) {
 		while (action != 'w' && action != 'a' && action != 's' && action != 'd' && action != 'e') {
 			scanf("%c", &action);
 		}
-		playerMove(&map, &mainChar, location, time, action);
+		playerMove(&map, &mainChar, action);
 		action = ' ';
 	}
 

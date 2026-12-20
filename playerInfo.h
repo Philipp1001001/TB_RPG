@@ -47,6 +47,8 @@ typedef struct PlayerInfo
 	int level;
 	int expCur;
 	int expNes;
+	int curLocation;
+	int clock;
 
 }Player;
 

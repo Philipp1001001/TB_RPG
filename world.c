@@ -32,13 +32,13 @@ static char village[length][width] = {
 };
 
 
-void showMap(Map* map, Player* player, int location, int time) {
+void showMap(Map* map, Player* player) {
     for (int i = 0; i < 50; i++)
     {
         printf("\n");
     }
     showPlayerInfo(player);
-    showLocTime(location, time);
+    showLocTime(player);
     printf("----------------------------------------------------------------------------------------------------\n");
     int y = 0;
     int x = 0;
@@ -53,11 +53,12 @@ void showMap(Map* map, Player* player, int location, int time) {
     }
 }
 
-void showMapActions(Map* map) {
+void showMapActions(Map* map ,Player* player) {
     printf("----------------------------------------------------------------------------------------------------\n");
-    printf("[w] Hoch\n[a] Links\n[s] Runter\n[d] Rechts\n");
+    printf(" [w] Hoch\n[a] Links\n[s] Runter\n[d] Rechts\n");
     int i = 0;
     int isAction = 0;
+    int travel = 0;
     while (canInteractWith[i] != '\0') {
         if (map->field[map->playerY - 1][map->playerX] == canInteractWith[i] ||
             map->field[map->playerY][map->playerX - 1] == canInteractWith[i] ||
@@ -69,19 +70,20 @@ void showMapActions(Map* map) {
     }
 
     if (isAction == 1) {
-        printf("[e] Interagieren\n");
+        printf("\n[e] Interagieren\n");
     }
-    /*if (map->field[map->playerY][map->playerX] == '*') {    Reisen noch machen!!!
-        printf("[e] Reisen");
-    }*/
+    travel = canTravel(map, player);
+    if (travel != 0) {
+        printf("\n[e] Reisen\n");
+    }
 }
 
-void createMap(Map* map, int location) {   
+void createMap(Map* map, Player* player) {   
     int y = 0;
     int x = 0;
     char mapCur[length][width];
 
-    if (location == 0) {
+    if (player->curLocation == 0) {
         while (y < length) {
             while (x < width) {
                 map->field[y][x] = theVoid[y][x];
@@ -91,7 +93,7 @@ void createMap(Map* map, int location) {
             x = 0;
         } 
     }
-    else if (location == 1) {
+    else if (player->curLocation == 1) {
         while (y < length) {
             while (x < width) {
                 map->field[y][x] = village[y][x];
@@ -105,14 +107,14 @@ void createMap(Map* map, int location) {
     map->field[map->playerY][map->playerX] = '@';
 }
 
-void setPlayerLocDefault(Map* map, int location) {
-    if(location == 1){
+void setPlayerLocDefault(Map* map, Player* player) {
+    if(player->curLocation == 1){
         map->playerY = 9;
         map->playerX = 11;
     }
 }
 
-void playerMove(Map* map, Player* player, int location, int time, char move) {
+void playerMove(Map* map, Player* player, char move) {
     int canMove = 0;
 
     if (move == 'w') {
@@ -140,13 +142,13 @@ void playerMove(Map* map, Player* player, int location, int time, char move) {
         }
     }
     else if (move == 'e') {
-        canInteract(map, player, location, time);
+        canInteract(map, player);
         
     }
     if (move != 'e') {
-        createMap(map, location);
-        showMap(map, player, location, time);
-        showMapActions(map);
+        createMap(map, player);
+        showMap(map, player);
+        showMapActions(map, player);
     }
 }
 
@@ -206,14 +208,15 @@ int canMoveTo(Map* map, int move) {
     return canMove;
 }
 
-void canInteract(Map* map, Player* player, int location, int time) {
+void canInteract(Map* map, Player* player) {
     int i = 0;
     int canInteract = 0;
     int action = 0;
+    int canTravelFromHere = 0;
+    char travelThere = ' ';
 
     while (canInteractWith[i] != '\0') {
-        if (map->field[map->playerY][map->playerX] == '*' ||
-            map->field[map->playerY - 1][map->playerX] == canInteractWith[i] || 
+        if (map->field[map->playerY - 1][map->playerX] == canInteractWith[i] || 
             map->field[map->playerY][map->playerX - 1] == canInteractWith[i] || 
             map->field[map->playerY + 1][map->playerX] == canInteractWith[i] || 
             map->field[map->playerY][map->playerX + 1] == canInteractWith[i]) {
@@ -227,20 +230,61 @@ void canInteract(Map* map, Player* player, int location, int time) {
         }
         i = i + 1;
     }
-
+    
     if (canInteract != 0) {
-        showMap(map, player, location, time);
-        interact(map, location, action);
+        showMap(map, player);
+        interact(map, player, action);
+    }
+
+    canTravelFromHere = canTravel(map, player);
+    if (travel != 0) {
+        // Anzeigen wo hin!
+        while (travelThere != 'd' ||
+               travelThere != 'h' ||
+               travelThere != 's' ||
+               travelThere != 'r' ||
+               travelThere != 't' ||
+               travelThere != 'a' ||
+               travelThere != 'w' ||
+               travelThere != 'i') {
+            scanf("%c", &travelThere);
+        }
+        player->curLocation = travel(player->curLocation, travelThere);
+
+        void afterTravel(map, player);
     }
 }
 
-void interact(Map* map, int location, int action) {
-    if (location == 1) {
+void interact(Map* map, Player* player, int action) {
+    if (player->curLocation == 1) {
         if (action == 1) {
             printf("----------------------------------------------------------------------------------------------------\n");
             printf("Test\n");
-            showMapActions(map);
+            showMapActions(map , player);
         }
     }
         
+}
+
+int canTravel(Map* map, Player* player) {
+    int canTravelThere = 0;
+
+    if (player->curLocation == 1) {
+        if ((map->playerY == 9 && map->playerX == 11) || (map->playerY == 0 && map->playerX == 20)) {
+            canTravelThere = 1;
+        }
+    }
+
+    return canTravelThere;
+}
+
+void afterTravel(Map* map, Player* player) {
+    if (player->curLocation == 1 ||
+        player->curLocation == 2 ||
+        player->curLocation == 3) {
+        setPlayerLocDefault(map, player);
+        createMap(map, player);
+        showMap(map, player);
+        showMapActions(map, player);
+    }
 }

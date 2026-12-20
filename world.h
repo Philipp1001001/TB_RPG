@@ -12,11 +12,13 @@ typedef struct map {
 	int playerY;
 } Map;
 
-void showMap(Map* map, Player* player, int location, int time);
-void showMapActions(Map* map);
-void createMap(Map* map, int location);
-void setPlayerLocDefault(Map* map, int location);
-void playerMove(Map* map, Player* player, int location, int time, char move);
+void showMap(Map* map, Player* player);
+void showMapActions(Map* map, Player* player);
+void createMap(Map* map, Player* player);
+void setPlayerLocDefault(Map* map, Player* player);
+void playerMove(Map* map, Player* player, char move);
 int canMoveTo(Map* map, int move);
-void canInteract(Map* map, Player* player, int location, int time);
-void interact(Map* map, int location, int action);
+void canInteract(Map* map, Player* player);
+void interact(Map* map, Player* player, int action);
+int canTravel(Map* map, Player* player);
+void afterTravel(Map* map, Player* player);

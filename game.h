@@ -11,7 +11,7 @@ typedef struct LocationInfo
 
 int travel(int locCur, char locDest);
 
-int timeGoesOn(int time, int min);
+void timeGoesOn(Player* player, int min);
 
 typedef struct EnemyInfo
 {
@@ -33,13 +33,10 @@ typedef struct EnemyInfo
 }Enemy;
 
 void enemy_setDefault(Enemy* enemy);
-
-void showLocTime(int location, int time);
-
+void showLocTime(Player* player);
 void showPlayerInfo(Player* player);
 void showPlayerStats(Player* player);
 void showPlayerEquiptment(Player* player);
-
-void showCurHealth(Player* player);
-
+void showCurHealth(Player* player, Enemy* enemy);
 void fight(Player* player, Enemy enemy);
+void levelUp(Player* player);

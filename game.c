@@ -50,17 +50,16 @@ int travel(int locCur, char locDest) {
 	}
 }
 
-int TimeGoesOn(int time, int min) {
-	time = time + min;
-	time = time % 1440;
-	return time;
+void TimeGoesOn(Player* player, int min) {
+	player->clock = player->clock + min;
+	player->clock = player->clock % 1440;
 }
 
-void showLocTime(int location, int time) {
-	int hours = time / 60;
-	int minutes = time % 60;
+void showLocTime(Player* player) {
+	int hours = player->clock / 60;
+	int minutes = player->clock % 60;
 	printf("----------------------------------------------------------------------------------------------------\n");
-	printf("Aktueller Ort: %s, Uhrzeit: %02d:%02d\n", locations[location].name, hours, minutes);
+	printf("Aktueller Ort: %s, Uhrzeit: %02d:%02d\n", locations[player->curLocation].name, hours, minutes);
 }
 
 void showPlayerInfo(Player* player) {
@@ -242,11 +241,10 @@ void fight(Player* player, Enemy enemy) {
 
 };
 
-int levelUp(Player* player) {
+void levelUp(Player* player) {
 	if (player->expCur >= player->expNes) {
 		player->expCur = player->expCur - player->expNes;
 		player->level = player->level + 1;
 		player->expNes = player->expNes + (player->expNes / 5);
 	}
-	return player->level;
 }
