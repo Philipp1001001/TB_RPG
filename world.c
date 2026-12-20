@@ -4,7 +4,7 @@
 #include "world.h"
 
 static char notMoveTo[32] = "#SWIM~TQ?+-[]|";
-static char canInteract[32] = "STIMQ?";
+static char canInteractWith[32] = "STIMQ?";
 static char theVoid[length][width] = {
     { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
     { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
@@ -42,6 +42,26 @@ void showMap(Map* map) {
         printf("\n");
         y = y + 1;
         x = 0;
+    }
+}
+
+void showMapActions(Map* map) {
+    printf("[w] Hoch\n[a] Links\n[s] Runter\n[d] Rechts\n");
+    int i = 0;
+    int isAction = 0;
+    while (canInteractWith[i] != '\0') {
+        if (map->field[map->playerY][map->playerX] == '*' ||
+            map->field[map->playerY - 1][map->playerX] == canInteractWith[i] ||
+            map->field[map->playerY][map->playerX - 1] == canInteractWith[i] ||
+            map->field[map->playerY + 1][map->playerX] == canInteractWith[i] ||
+            map->field[map->playerY][map->playerX + 1] == canInteractWith[i]) {
+            isAction = 1;
+        }
+        i = i + 1;
+    }
+
+    if (isAction == 1) {
+        printf("[e] Interagieren\n");
     }
 }
 
@@ -108,12 +128,16 @@ void playerMove(Map* map, int location, char move) {
             map->playerX = map->playerX + 1;
         }
     }
-
-    createMap(map, location);
-    showMap(map);
+    else if (move == 'e') {
+        canInteract(map, location);
+        
+    }
+    if (move != 'e') {
+        createMap(map, location);
+            showMap(map);
+            showMapActions(map);
+    }
 }
-
-void playerInteract(Map* map, int location);
 
 int canMoveTo(Map* map, int move) {
     int i = 0;
@@ -169,4 +193,43 @@ int canMoveTo(Map* map, int move) {
        
     }
     return canMove;
+}
+
+void canInteract(Map* map, int location) {
+    int i = 0;
+    int canInteract = 0;
+    int action = 0;
+
+    while (canInteractWith[i] != '\0') {
+        if (map->field[map->playerY][map->playerX] == '*' ||
+            map->field[map->playerY - 1][map->playerX] == canInteractWith[i] || 
+            map->field[map->playerY][map->playerX - 1] == canInteractWith[i] || 
+            map->field[map->playerY + 1][map->playerX] == canInteractWith[i] || 
+            map->field[map->playerY][map->playerX + 1] == canInteractWith[i]) {
+            canInteract = 1;
+            if (canInteractWith[i] == '?') { action = 1; }
+            if (canInteractWith[i] == 'I') { action = 2; }
+            if (canInteractWith[i] == 'T') { action = 3; }
+            if (canInteractWith[i] == 'M') { action = 4; }
+            if (canInteractWith[i] == 'S') { action = 5; }
+            if (canInteractWith[i] == 'Q') { action = 6; }
+        }
+        i = i + 1;
+    }
+
+    if (canInteract != 0) {
+        interact(map, location, action);
+        showMapActions(map);
+    }
+}
+
+void interact(Map* map, int location, int action) {
+    if (location == 1) {
+        if (action == 1) {
+            printf("------------------------------\n");
+            printf("Test\n");
+            printf("------------------------------\n");
+        }
+    }
+        
 }

@@ -43,6 +43,7 @@ int main(int argc, char* argv[]) {
 	setPlayerLocDefault(&map, 1);
 	createMap(&map, 1);
 	showMap(&map);
+	showMapActions(&map);
 	
 	while (1) {
 		while (action != 'w' && action != 'a' && action != 's' && action != 'd' && action != 'e') {
