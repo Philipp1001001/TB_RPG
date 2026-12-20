@@ -2,6 +2,7 @@
 #include <stdio.h>
 
 #include "world.h"
+#include "game.h"
 
 static char notMoveTo[32] = "#SWIM~TQ?+-[]|";
 static char canInteractWith[32] = "STIMQ?";
@@ -31,7 +32,14 @@ static char village[length][width] = {
 };
 
 
-void showMap(Map* map) {
+void showMap(Map* map, Player* player, int location, int time) {
+    for (int i = 0; i < 50; i++)
+    {
+        printf("\n");
+    }
+    showPlayerInfo(player);
+    showLocTime(location, time);
+    printf("----------------------------------------------------------------------------------------------------\n");
     int y = 0;
     int x = 0;
     while (y < length) {
@@ -46,12 +54,12 @@ void showMap(Map* map) {
 }
 
 void showMapActions(Map* map) {
+    printf("----------------------------------------------------------------------------------------------------\n");
     printf("[w] Hoch\n[a] Links\n[s] Runter\n[d] Rechts\n");
     int i = 0;
     int isAction = 0;
     while (canInteractWith[i] != '\0') {
-        if (map->field[map->playerY][map->playerX] == '*' ||
-            map->field[map->playerY - 1][map->playerX] == canInteractWith[i] ||
+        if (map->field[map->playerY - 1][map->playerX] == canInteractWith[i] ||
             map->field[map->playerY][map->playerX - 1] == canInteractWith[i] ||
             map->field[map->playerY + 1][map->playerX] == canInteractWith[i] ||
             map->field[map->playerY][map->playerX + 1] == canInteractWith[i]) {
@@ -63,6 +71,9 @@ void showMapActions(Map* map) {
     if (isAction == 1) {
         printf("[e] Interagieren\n");
     }
+    /*if (map->field[map->playerY][map->playerX] == '*') {    Reisen noch machen!!!
+        printf("[e] Reisen");
+    }*/
 }
 
 void createMap(Map* map, int location) {   
@@ -101,7 +112,7 @@ void setPlayerLocDefault(Map* map, int location) {
     }
 }
 
-void playerMove(Map* map, int location, char move) {
+void playerMove(Map* map, Player* player, int location, int time, char move) {
     int canMove = 0;
 
     if (move == 'w') {
@@ -129,13 +140,13 @@ void playerMove(Map* map, int location, char move) {
         }
     }
     else if (move == 'e') {
-        canInteract(map, location);
+        canInteract(map, player, location, time);
         
     }
     if (move != 'e') {
         createMap(map, location);
-            showMap(map);
-            showMapActions(map);
+        showMap(map, player, location, time);
+        showMapActions(map);
     }
 }
 
@@ -195,7 +206,7 @@ int canMoveTo(Map* map, int move) {
     return canMove;
 }
 
-void canInteract(Map* map, int location) {
+void canInteract(Map* map, Player* player, int location, int time) {
     int i = 0;
     int canInteract = 0;
     int action = 0;
@@ -218,17 +229,17 @@ void canInteract(Map* map, int location) {
     }
 
     if (canInteract != 0) {
+        showMap(map, player, location, time);
         interact(map, location, action);
-        showMapActions(map);
     }
 }
 
 void interact(Map* map, int location, int action) {
     if (location == 1) {
         if (action == 1) {
-            printf("------------------------------\n");
+            printf("----------------------------------------------------------------------------------------------------\n");
             printf("Test\n");
-            printf("------------------------------\n");
+            showMapActions(map);
         }
     }
         

@@ -40,16 +40,16 @@ int main(int argc, char* argv[]) {
 	//showPlayerEquiptment(&mainChar);
 	//fight(&mainChar, enemy);
 	
-	setPlayerLocDefault(&map, 1);
+	setPlayerLocDefault(&map, location);
 	createMap(&map, 1);
-	showMap(&map);
+	showMap(&map, &mainChar, location, time);
 	showMapActions(&map);
 	
 	while (1) {
 		while (action != 'w' && action != 'a' && action != 's' && action != 'd' && action != 'e') {
 			scanf("%c", &action);
 		}
-		playerMove(&map, 1, action);
+		playerMove(&map, &mainChar, location, time, action);
 		action = ' ';
 	}
 
