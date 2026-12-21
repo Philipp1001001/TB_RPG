@@ -25,6 +25,7 @@ typedef struct world {
 } TheWorld;
 
 int travel(int locCur, char locDest);
+void timeGoesOn(TheWorld* world, int min);
 void showLocTime(TheWorld* world);
 void showMap(Map* map, Player* player, TheWorld* world);
 void showMapActions(Map* map, TheWorld* world);

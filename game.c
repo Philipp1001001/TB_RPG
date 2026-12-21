@@ -8,10 +8,6 @@
 
 static char enemyName[MAX_NAME_LENGTH] = "Dummy";
 
-void TimeGoesOn(TheWorld* world, int min) {
-	world->time = world->time + min;
-	world->time = world->time % 1440;
-}
 
 void showCurHealth(Player* player, Enemy enemy) {
 	printf("%s, TP: %d\n%s, TP: %d\n", player->name, player->healthCur, enemy.name, enemy.health);

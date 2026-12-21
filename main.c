@@ -41,7 +41,7 @@ int main(int argc, char* argv[]) {
 
 
 	/*printf("Health vor Kampf: %d\n",mainChar.healthCur);
-	fight();
+	fight(&mainChar, &enemy, &world);
 	printf("Health nach Kampf: %d\n", mainChar.healthCur);*/
 
 	/*srand(time(NULL));

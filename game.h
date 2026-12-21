@@ -20,7 +20,6 @@ typedef struct EnemyInfo
 
 }Enemy;
 
-void timeGoesOn(TheWorld* world, int min);
 void enemy_setDefault(Enemy* enemy);
 void showCurHealth(Player* player, Enemy* enemy);
 void fight(Player* player, Enemy* enemy, TheWorld* world);
