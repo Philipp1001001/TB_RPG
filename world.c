@@ -3,6 +3,8 @@
 
 #include "world.h"
 
+#define NumbersOfLocations 8
+
 static char notMoveTo[32] = "#SWIM~TQX?+-[]{}|";
 static char canInteractWith[32] = "STIMQX?";
 static char theVoid[length][width] = {
@@ -41,6 +43,30 @@ static char cave[length][width] = {
     { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
     { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' }
 };
+static char city[length][width] = {
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' }
+};
+static char road[length][width] = {
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' }
+};
 
 Location locations[10] = {
     //name, shrt, nearbyLocations, canRest
@@ -48,7 +74,7 @@ Location locations[10] = {
     { "Dorf", 'd',{ 4, 7 }, 0 },
     { "Hoehle", 'h',{ 5, 6, 7 }, 0 },
     { "Stadt", 's',{ 4, 8 }, 0 },
-    { "Straße", 'r',{ 1, 3, 7, 8 }, 0 },
+    { "Strasse", 'r',{ 1, 3, 7, 8 }, 0 },
     { "Tiefe Hoehle", 't',{ 2 }, 1 },
     { "Tiefer Wald", 'a',{ 2, 7 }, 1 },
     { "Wald", 'w',{ 1, 2, 4, 6, 8 }, 0 },
@@ -177,19 +203,40 @@ void createMap(Map* map, TheWorld* world) {
             x = 0;
         }
     }
+    else if (world->curLocation == 3) {
+        while (y < length) {
+            while (x < width) {
+                map->field[y][x] = city[y][x];
+                x = x + 1;
+            }
+            y = y + 1;
+            x = 0;
+        }
+    }
+    else if (world->curLocation == 4) {
+        while (y < length) {
+            while (x < width) {
+                map->field[y][x] = road[y][x];
+                x = x + 1;
+            }
+            y = y + 1;
+            x = 0;
+        }
+    }
 
     map->field[map->playerY][map->playerX] = '@';
 }
 
 void setPlayerLocDefault(Map* map, TheWorld* world) {
-    if(world->curLocation == 1){
-        map->playerY = 9;
-        map->playerX = 11;
-    }
-    else if (world->curLocation == 2) {
-        map->playerY = 4;
-        map->playerX = 12;
-    }
+    if(world->curLocation == 0){ map->playerY = 4; map->playerX = 12; }
+    else if (world->curLocation == 1) { map->playerY = 9; map->playerX = 11; }
+    else if (world->curLocation == 2) { map->playerY = 4; map->playerX = 12; }
+    else if (world->curLocation == 3) { map->playerY = 4; map->playerX = 12; }
+    else if (world->curLocation == 4) { map->playerY = 4; map->playerX = 12; }
+    else if (world->curLocation == 5) { map->playerY = 4; map->playerX = 12; }
+    else if (world->curLocation == 6) { map->playerY = 4; map->playerX = 12; }
+    else if (world->curLocation == 7) { map->playerY = 4; map->playerX = 12; }
+    else if (world->curLocation == 8) { map->playerY = 4; map->playerX = 12; }
 }
 
 void playerAction(Map* map, Player* player, TheWorld* world, char move) {
@@ -318,8 +365,8 @@ void canInteract(Map* map, Player* player, TheWorld* world) {
 
     canTravelFromHere = canTravel(map, world);
     if (canTravelFromHere != 0) {
-        // Anzeigen wo hin!
-        printf("[h]\n");
+        printf("Wohin willst du reisen?\n");
+        showWhereToGo(world->curLocation);
         while (travelThere != 'd' &&
                travelThere != 'h' &&
                travelThere != 's' &&
@@ -391,10 +438,21 @@ int canTravel(Map* map, TheWorld* world) {
 }
 
 void afterTravel(Map* map, Player* player, TheWorld* world) {
-    if (world->curLocation >= 1 || world->curLocation <= 8) {
+    if (world->curLocation >= 1 || world->curLocation <= NumbersOfLocations) {
         setPlayerLocDefault(map, world);
         createMap(map, world);
         showMap(map, player, world);
         showMapActions(map, world);
     }
+}
+
+void showWhereToGo(int locCur) {
+    if (locCur == 1) { printf("St[r]asse\n[w]ald\n"); }
+    if (locCur == 2) { printf("[t]iefe Hoehle\n[w]ald\nTiefer W[a]ld\n"); }
+    if (locCur == 3) { printf("St[r]asse\nW[i]ese\n"); }
+    if (locCur == 4) { printf("[d]orf\n[s]tadt\n[w]ald\nw[i]ese\n"); }
+    if (locCur == 5) { printf("[h]oehle\n"); }
+    if (locCur == 6) { printf("[w]ald\n[h]oehle\n"); }
+    if (locCur == 7) { printf("Tiefer W[a]ld\n[h]oehle\nst[r]asse\n[d]orf\nw[i]ese\n"); }
+    if (locCur == 8) { printf("St[r]asse\n[s]tadt\n[w]ald\n"); }
 }

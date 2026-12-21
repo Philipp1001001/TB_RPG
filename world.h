@@ -37,3 +37,4 @@ void canInteract(Map* map, Player* player, TheWorld* world);
 void interact(Map* map, TheWorld* world, int action);
 int canTravel(Map* map, TheWorld* world);
 void afterTravel(Map* map, Player* player, TheWorld* world);
+void showWhereToGo(int locCur);
