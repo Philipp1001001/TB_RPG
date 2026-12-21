@@ -2,82 +2,15 @@
 #include <stdio.h>
 
 #include "game.h"
-#include "playerInfo.h"
+#include "world.h"
 
 #define MAX_NAME_LENGTH 32
 
 static char enemyName[MAX_NAME_LENGTH] = "Dummy";
 
-Location locations[10] = {
-	//name, shrt, nearbyLocations, canRest
-	{ "Leere", 'o',{ 0 }, 1 },
-	{ "Dorf", 'd',{ 4, 7 }, 0 },
-	{ "Höhle", 'h',{ 5, 6, 7 }, 0 },
-	{ "Stadt", 's',{ 4, 8 }, 0 },
-	{ "Straße", 'r',{ 1, 3, 7, 8 }, 0 },
-	{ "Tiefe Höhle", 't',{ 2 }, 1 },
-	{ "Tiefer Wald", 'a',{ 2, 7 }, 1 },
-	{ "Wald", 'w',{ 1, 2, 4, 6, 8 }, 0 },
-	{ "Wiese", 'i',{ 3, 4, 7 }, 0 }
-};
-
-int travel(int locCur, char locDest) {
-	int i = 0;
-	int destIndex = 0;
-	while (locations[i].shrt != locDest) {
-		i = i + 1;
-		destIndex = i;
-	}
-
-	int j = 0;
-	if (locCur != destIndex) {
-		while (locations[locCur].nearbyLocations[j] != 0) {
-			if (locations[locCur].nearbyLocations[j] == destIndex) {
-				return destIndex;
-			}
-			j = j + 1;
-		}
-	}
-	else {
-		printf("Du bist bereits an diesem Ort.\n");
-		return locCur;
-	}
-
-
-	if (locations[locCur].nearbyLocations[j] == 0) {
-		printf("Du kannst von hier aus nicht dorthin reisen.\n");
-		return locCur;
-	}
-}
-
-void TimeGoesOn(Player* player, int min) {
-	player->clock = player->clock + min;
-	player->clock = player->clock % 1440;
-}
-
-void showLocTime(Player* player) {
-	int hours = player->clock / 60;
-	int minutes = player->clock % 60;
-	printf("----------------------------------------------------------------------------------------------------\n");
-	printf("Aktueller Ort: %s, Uhrzeit: %02d:%02d\n", locations[player->curLocation].name, hours, minutes);
-}
-
-void showPlayerInfo(Player* player) {
-	printf("----------------------------------------------------------------------------------------------------\n");
-	printf("Name: %s, Level: %02d (%d/%d), TP: %d/%d, Geld: %d\n",
-		player->name, player->level, player->expCur, player->expNes, player->healthCur, player->healthMax, player->money);
-}
-
-void showPlayerStats(Player* player) {
-	printf("----------------------------------------------------------------------------------------------------\n");
-	printf("Staerke: %d\nVerteidigung: %d\nGeistesstaerke: %d\nWillenskraft: %d\nGeschwindigkeit: %d\n",
-		player->strength, player->defense, player->mind, player->will, player->speed);
-}
-
-void showPlayerEquiptment(Player* player) {
-	printf("----------------------------------------------------------------------------------------------------\n");
-	printf("Physische Waffe: %s\nMagische Waffe: %s\nPhysische Rüstung: %s\Magische Rüstung: %s\n",
-		player->weaponPhy.name, player->weaponMag.name, player->armorPhy.name, player->armorMag.name);
+void TimeGoesOn(TheWorld* world, int min) {
+	world->time = world->time + min;
+	world->time = world->time % 1440;
 }
 
 void showCurHealth(Player* player, Enemy enemy) {
@@ -89,7 +22,7 @@ void enemy_setDefault(Enemy* enemy) {
 	enemy->health = 999;
 }
 
-void fight(Player* player, Enemy enemy) {
+void fight(Player* player, Enemy enemy, TheWorld* world) {
 	
 	int actFight = 0;
 	int dmgPlayer = 0;
@@ -104,7 +37,7 @@ void fight(Player* player, Enemy enemy) {
 		int i = 0;
 		for (int j = 0; j <= i; j++)
 		{
-			fscanf(pFile, "%d,%[^,],%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n",
+			fscanf(pFile, "%d,%[^,],%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n",
 				&enemy.id,
 				enemy.name,
 				&enemy.health,
@@ -117,7 +50,6 @@ void fight(Player* player, Enemy enemy) {
 				&enemy.expDrop,
 				&enemy.level,
 				&enemy.atkType,
-				&enemy.isDead,
 				&enemy.location);
 		}
 		

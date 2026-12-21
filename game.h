@@ -1,17 +1,6 @@
 #pragma once
-#include "playerInfo.h"
-
-typedef struct LocationInfo
-{
-	char name[32];
-	char shrt;
-	int nearbyLocations[10];
-	int canRest;
-} Location;
-
-int travel(int locCur, char locDest);
-
-void timeGoesOn(Player* player, int min);
+#include "player.h"
+#include "world.h"
 
 typedef struct EnemyInfo
 {
@@ -27,16 +16,12 @@ typedef struct EnemyInfo
 	int expDrop;
 	int level;
 	int atkType;
-	int isDead;
 	int location;
 
 }Enemy;
 
+void timeGoesOn(TheWorld* world, int min);
 void enemy_setDefault(Enemy* enemy);
-void showLocTime(Player* player);
-void showPlayerInfo(Player* player);
-void showPlayerStats(Player* player);
-void showPlayerEquiptment(Player* player);
 void showCurHealth(Player* player, Enemy* enemy);
-void fight(Player* player, Enemy enemy);
+void fight(Player* player, Enemy* enemy, TheWorld* world);
 void levelUp(Player* player);

@@ -47,10 +47,11 @@ typedef struct PlayerInfo
 	int level;
 	int expCur;
 	int expNes;
-	int curLocation;
-	int clock;
 
 }Player;
 
 
 void player_setDefault(Player* player);
+void showPlayerInfo(Player* player);
+void showPlayerStats(Player* player);
+void showPlayerEquiptment(Player* player);

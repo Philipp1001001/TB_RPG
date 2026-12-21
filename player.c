@@ -1,4 +1,4 @@
-#include "playerInfo.h"
+#include "player.h"
 #include <memory.h>
 
 #define MAX_NAME_LENGTH 32
@@ -34,6 +34,22 @@ void player_setDefault(Player* player) {
 	player->level = 1;
 	player->expCur = 0;
 	player->expNes = 10;
-	player->curLocation = 1;
-	player->clock = 360;
-}	
+}
+
+void showPlayerInfo(Player* player) {
+	printf("----------------------------------------------------------------------------------------------------\n");
+	printf("Name: %s, Level: %02d (%d/%d), TP: %d/%d, GM: %d\n",
+		player->name, player->level, player->expCur, player->expNes, player->healthCur, player->healthMax, player->money);
+}
+
+void showPlayerStats(Player* player) {
+	printf("----------------------------------------------------------------------------------------------------\n");
+	printf("Staerke: %d\nVerteidigung: %d\nGeistesstaerke: %d\nWillenskraft: %d\nGeschwindigkeit: %d\n",
+		player->strength, player->defense, player->mind, player->will, player->speed);
+}
+
+void showPlayerEquiptment(Player* player) {
+	printf("----------------------------------------------------------------------------------------------------\n");
+	printf("Physische Waffe: %s\nMagische Waffe: %s\nPhysische Rüstung: %s\Magische Rüstung: %s\n",
+		player->weaponPhy.name, player->weaponMag.name, player->armorPhy.name, player->armorMag.name);
+}

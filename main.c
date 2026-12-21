@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "playerInfo.h"
+#include "player.h"
 #include "game.h"
 #include "world.h"
 
@@ -10,44 +10,29 @@
 Player mainChar;
 Enemy enemy;
 Map map;
+TheWorld world;
 
 int main(int argc, char* argv[]) {
 
 	player_setDefault(&mainChar);
 	enemy_setDefault(&enemy);
-	createMap(&map, &mainChar);
+	createMap(&map, &world);
+	createWorld(&world);
 	char action = ' ';
 
-	/*printf("Gib einen Namen ein: ");
-	scanf("%s", mainChar.name);*/
+	printf("Gib einen Namen ein: ");
+	scanf("%s", mainChar.name);
 
-	/*int action = 0;
-	while (action != 4711) {
-		scanf("%d", &action);
-
-
-	}*/
+	setPlayerLocDefault(&map, &world);
+	createMap(&map, &world);
+	showMap(&map, &mainChar, &world);
+	showMapActions(&map, &world);
 	
-	/*while (game running)
-		location = game_getplayerlocation(&mainChar)
-		*/
-
-	//showLocTime(location, time);
-	//showPlayerInfo(&mainChar);
-	//showPlayerStats(&mainChar);
-	//showPlayerEquiptment(&mainChar);
-	//fight(&mainChar, enemy);
-	
-	setPlayerLocDefault(&map, &mainChar);
-	createMap(&map, &mainChar);
-	showMap(&map, &mainChar);
-	showMapActions(&map, &mainChar);
-	
-	while (1) {
+	while (world.endGame == 0) {
 		while (action != 'w' && action != 'a' && action != 's' && action != 'd' && action != 'e') {
 			scanf("%c", &action);
 		}
-		playerMove(&map, &mainChar, action);
+		playerAction(&map, &mainChar, &world, action);
 		action = ' ';
 	}
 
